@@ -1,0 +1,71 @@
+name: purrpush-deploy
+description: Deploy a directory to a site hosted by purrblish, pushing only the files that changed.
+author: purrblish
+branding:
+  icon: upload-cloud
+  color: purple
+
+inputs:
+  url:
+    description: >
+      URL of the site to deploy to, e.g. `https://example.com/`. Falls back to
+      the `PURRPUSH_URL` environment variable.
+    required: false
+  password:
+    description: >
+      One of the site's deploy passwords. Pass it from a secret. Falls back to
+      the `PURRPUSH_PASSWORD` environment variable.
+    required: false
+  source:
+    description: >
+      Directory whose contents the site should end up with. Falls back to
+      `PURRPUSH_SOURCE`, then to the workspace root.
+    required: false
+  compress:
+    description: Automatically compress assets where it makes sense.
+    required: false
+    default: "false"
+  max-batch:
+    description: Split the push into uploads of at most this many MiB.
+    required: false
+  dry-run:
+    description: Show what would change without changing anything.
+    required: false
+    default: "false"
+  args:
+    description: Extra arguments passed to purrpush as-is.
+    required: false
+  install-only:
+    description: Install purrpush and add it to the PATH, but don't deploy.
+    required: false
+    default: "false"
+
+outputs:
+  path:
+    description: Absolute path of the installed purrpush binary.
+    value: ${{ steps.install.outputs.path }}
+
+runs:
+  using: composite
+  steps:
+    - id: install
+      shell: sh
+      env:
+        # hardcoding the values here because my plan is to release a new action
+        # version with every CLI release.
+        PURRPUSH_DOWNLOAD_URL: https://statics.purrblish.com/purrpush/latest/purrpush.zip
+        PURRPUSH_SHA256: "912b0cae1d1ecf458a0a88dddb7b86232c43e17c050c396df77f0192300a1606"
+      run: '"$GITHUB_ACTION_PATH/scripts/install.sh"'
+
+    - if: inputs.install-only != 'true'
+      shell: sh
+      env:
+        PURRPUSH_BIN: ${{ steps.install.outputs.path }}
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_PASSWORD: ${{ inputs.password }}
+        INPUT_SOURCE: ${{ inputs.source }}
+        INPUT_COMPRESS: ${{ inputs.compress }}
+        INPUT_MAX_BATCH: ${{ inputs.max-batch }}
+        INPUT_DRY_RUN: ${{ inputs.dry-run }}
+        INPUT_ARGS: ${{ inputs.args }}
+      run: '"$GITHUB_ACTION_PATH/scripts/deploy.sh"'
