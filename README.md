@@ -9,7 +9,7 @@ A handy little action you can use in Forgejo Actions or GitHub CI runners to dep
 ### Forgejo
 
 ```yaml
-- uses: https://github.com/purrblish/deploy-action@26.12.0
+- uses: https://github.com/purrblish/deploy-action@v26.12.0
   with:
     url: https://example.com/
     password: ${{ secrets.PURRPUSH_PASSWORD }}
@@ -22,7 +22,7 @@ I recommend setting up a local mirror of the action repo so you can run even if 
 ### GitHub
 
 ```yaml
-- uses: purrblish/deploy-action@26.12.0
+- uses: purrblish/deploy-action@v26.12.0
   with:
     url: https://example.com/
     password: ${{ secrets.PURRPUSH_PASSWORD }}
@@ -58,7 +58,7 @@ job or workflow.
 In case you only want to use this action to download the binary and then call it yourself, you can do that:
 
 ```yaml
-- uses: purrblish/action@26.12.0
+- uses: purrblish/action@v26.12.0
   with:
     install-only: true
 - run: purrpush --source dist
