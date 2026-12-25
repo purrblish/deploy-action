@@ -14,7 +14,6 @@ A handy little action you can use in Forgejo Actions or GitHub CI runners to dep
     url: https://example.com/
     password: ${{ secrets.PURRPUSH_PASSWORD }}
     source: dist
-    compress: true
 ```
 
 I recommend setting up a local mirror of the action repo so you can run even if GitHub is down yet again. :)
@@ -27,7 +26,6 @@ I recommend setting up a local mirror of the action repo so you can run even if 
     url: https://example.com/
     password: ${{ secrets.PURRPUSH_PASSWORD }}
     source: dist
-    compress: true
 ```
 
 ## Inputs
