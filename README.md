@@ -32,16 +32,16 @@ I recommend setting up a local mirror of the action repo so you can run even if 
 
 ## Inputs
 
-| Input          | Default        |                                                                                         |
-| -------------- | -------------- | --------------------------------------------------------------------------------------- |
-| `url`          |                | Site to deploy to.                                                                      |
-| `password`     |                | One of the site's deploy passwords. Pass it from a secret.                              |
-| `source`       | workspace root | Directory whose contents the site should end up with. A `.purrignore` in it is honored. |
-| `compress`     | `false`        | Also deploy a brotli variant of every text file.                                        |
-| `max-batch`    |                | Split the push into uploads of at most this many MiB.                                   |
-| `dry-run`      | `false`        | Show what would change without changing anything.                                       |
-| `install-only` | `false`        | Only install purrpush and put it on the `PATH`.                                         |
-| `args`         |                | Extra arguments for purrpush, split on whitespace.                                      |
+| Input              | Default        |                                                                                         |
+| ------------------ | -------------- | --------------------------------------------------------------------------------------- |
+| `url`              |                | Site to deploy to.                                                                      |
+| `password`         |                | One of the site's deploy passwords. Pass it from a secret.                              |
+| `source`           | workspace root | Directory whose contents the site should end up with. A `.purrignore` in it is honored. |
+| `skip-compression` | `false`        | Do not automatically compress assets where it makes sense.                              |
+| `max-batch`        |                | Split the push into uploads of at most this many MiB.                                   |
+| `dry-run`          | `false`        | Show what would change without changing anything.                                       |
+| `install-only`     | `false`        | Only install purrpush and put it on the `PATH`.                                         |
+| `args`             |                | Extra arguments for purrpush, split on whitespace.                                      |
 
 If you leave `url`, `password`, `source` or `max-batch` empty, the matching
 `PURRPUSH_*` environment variable is used instead, so you can set them on the

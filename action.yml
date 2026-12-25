@@ -21,8 +21,8 @@ inputs:
       Directory whose contents the site should end up with. Falls back to
       `PURRPUSH_SOURCE`, then to the workspace root.
     required: false
-  compress:
-    description: Automatically compress assets where it makes sense.
+  skip-compression:
+    description: Do not automatically compress assets where it makes sense.
     required: false
     default: "false"
   max-batch:
@@ -53,8 +53,8 @@ runs:
       env:
         # hardcoding the values here because my plan is to release a new action
         # version with every CLI release.
-        PURRPUSH_DOWNLOAD_URL: https://statics.purrblish.com/purrpush/26.12.0/purrpush-linux-amd64.zip
-        PURRPUSH_SHA256: "912b0cae1d1ecf458a0a88dddb7b86232c43e17c050c396df77f0192300a1606"
+        PURRPUSH_DOWNLOAD_URL: https://statics.purrblish.com/purrpush/26.12.0/purrpush-26.12.0-linux-amd64.zip
+        PURRPUSH_SHA256: "043c673f77be23831b24723cece7cbeca0b46de093d2730db3589dd84a1703f3"
       run: '"$GITHUB_ACTION_PATH/scripts/install.sh"'
 
     - if: inputs.install-only != 'true'
@@ -64,7 +64,7 @@ runs:
         INPUT_URL: ${{ inputs.url }}
         INPUT_PASSWORD: ${{ inputs.password }}
         INPUT_SOURCE: ${{ inputs.source }}
-        INPUT_COMPRESS: ${{ inputs.compress }}
+        INPUT_SKIP_COMPRESSION: ${{ inputs.skip-compression }}
         INPUT_MAX_BATCH: ${{ inputs.max-batch }}
         INPUT_DRY_RUN: ${{ inputs.dry-run }}
         INPUT_ARGS: ${{ inputs.args }}

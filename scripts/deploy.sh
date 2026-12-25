@@ -11,7 +11,7 @@ fail() {
 [ -n "${INPUT_PASSWORD:-}" ] && export PURRPUSH_PASSWORD="$INPUT_PASSWORD"
 [ -n "${INPUT_SOURCE:-}" ] && export PURRPUSH_SOURCE="$INPUT_SOURCE"
 [ -n "${INPUT_MAX_BATCH:-}" ] && export PURRPUSH_MAX_BATCH="$INPUT_MAX_BATCH"
-[ "${INPUT_COMPRESS:-}" = true ] && export PURRPUSH_COMPRESS=true
+[ "${INPUT_SKIP_COMPRESSION:-}" = true ] && export PURRPUSH_SKIP_COMPRESSION=true
 [ "${INPUT_DRY_RUN:-}" = true ] && export PURRPUSH_DRY_RUN=true
 : "${PURRPUSH_SOURCE:=${GITHUB_WORKSPACE:-.}}"
 export PURRPUSH_SOURCE
